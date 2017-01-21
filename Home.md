@@ -162,3 +162,41 @@ val params = Params().add("age", ageGenerator).add("name", nameGenerator)
 
 You can also provide a `Map` and add it to the constructor of the class. Thus, you are able the
 reuse common parameters.
+
+### URI only requests
+Usage:
+
+```Scala
+  result <- testPost { _ =>
+    ...
+    uri
+  }
+```
+
+### With Parameters
+
+```Scala
+  result <- testPost { _ =>
+    ...
+    uri |+| params
+  }
+```
+
+### Add Request Bodies
+Usage:
+
+```Scala
+  result <- testPost { _ =>
+    ...
+    uri |+| params |+| jsonString
+  }
+```
+
+Or without parameters:
+
+```Scala
+  result <- testPost { _ =>
+    ...
+    uri |+| jsonString
+  }
+```
