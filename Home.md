@@ -81,6 +81,20 @@ for {
 }
 ```
 
+Furthermore you have to provide a configuration for the database connection:
+
+```Scala
+val config = TestConfig(...).withDatabase(MySQL, "com.mysql.jdbc.Driver", "jdbc:mysql://localhost", "user", "password")
+```
+
+Or if you use `Play` you can just include you database conf:
+
+```Scala
+import com.github.pheymann.rrt.util.play._
+
+val config = TestConfig(...).withDatabase(MySQL, "my-database")
+```
+
  - `retrieveInts(maxSize: Int)`: Randomly selects at most `maxSize` `Int` elements.
  - `retrieveLongs(maxSize: Int)`: Randomly selects at most `maxSize` `Long` elements.
  - `retrieveDouble(maxSize: Int)`: Randomly selects at most `maxSize` `Double` elements.
