@@ -1,6 +1,9 @@
 This is the **rrt** Wiki. Here you can find some more information and examples of how to use this library.
 For further question join the Gitter channel.
 
+ - [basics](#basic-test-structure)
+ - [library api](#library-api)
+
 ## Basic Test Structure
 To write a refactoring test with this library is quite easy. First you define which data you need to generate
 your requests:
@@ -50,6 +53,11 @@ You can use **rrt** as stand-alone library in a script or wrap it into some auto
 *scalatest* or *specs*.
 
 ## Library API
+
+ - [test configuration](#test-configuration)
+ - [random value generators](#random-value-generators)
+ - [random database selectors](#random-database-selectors)
+
 ### Test Configuration
 The test configuration is done in-code by using the `TestConfig` class.
 
