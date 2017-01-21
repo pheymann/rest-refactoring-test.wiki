@@ -1,1 +1,47 @@
 This is the **rrt** Wiki. Here you can find some more information and examples of how to use this library.
+For further question join the Gitter channel.
+
+## Basic Test Structure
+To write a refactoring test with this library is quite easy. First you define which data you need to generate
+your requests:
+
+```Scala
+import com.github.pheymann.rrt._
+
+val myTest = for {
+  userNames <- genStaticData("Luke", "Anakin")
+  userAges  <- genPositiveInts(100)
+
+  result    <- ...
+```
+
+Here we say we need some user names and provide a static set and an age generator. And as a user age of
+0 or 200 doesn't makes much sense we say it should be a non-zero integer below 100.
+
+Next we describe how to create requests from this data:
+
+```Scala
+  result <- testGet { _ =>
+    val uri = s"/my/service/user/${userNames()}"
+    val params = Params().add("age", userAges)
+
+    uri |+| params
+  }
+} yield result
+```
+
+We say we want to test a *GET* endpoint with the *URI* `/my/service/user/:userName?:age`. Now the last step is
+to execute our test. Therefore we have to provide a configuration:
+
+```Scala
+val config = TestConfig("my test", ServiceConfig("newservice.com", 80), ServiceConfig("oldservice.com", 80))
+               .withRepetitions(10) 
+```
+
+Finally we run the test case:
+
+```Scala
+assert(checkAndLog(myTest.runSeq(config)))
+```
+
+Here we executed the test, logged possible errors and checked the result.
