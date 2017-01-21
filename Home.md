@@ -50,6 +50,28 @@ You can use **rrt** as stand-alone library in a script or wrap it into some auto
 *scalatest* or *specs*.
 
 ## Library API
+### Test Configuration
+The test configuration is done in-code by using the `TestConfig` class.
+
+Usage:
+
+```Scala
+val config = TestConfig("test-name", ServiceConfig("url-new-service.com", 80), ServiceConfig("url-old-service.com", 80)
+```
+
+The above fields are mandatory. Furthermore it makes sense to put the `ServiceConfig` in some trait
+or object to reuse it for multiple tests.
+
+The basic configuration can be extended with:
+ 
+ - `withRepetitions`: How often the test is repeated.
+ - `withHeaders`: Adds standard headers to every request.
+ - `withBodyRemovals`: `List` of regexes which will replace elements in the response body with an empty
+   `String`.
+ - `withThrottling`: Defines a maximum request rate.
+ - `withTimeout`: Sets a timeout value for the requests.
+ - `withDatabase`: Configures a single database connection.
+
 ### Random Value Generators
 You can generate random values by using the following generators.
 
