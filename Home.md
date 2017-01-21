@@ -57,6 +57,8 @@ You can use **rrt** as stand-alone library in a script or wrap it into some auto
  - [test configuration](#test-configuration)
  - [random value generators](#random-value-generators)
  - [random database selectors](#random-database-selectors)
+ - [sequence and options of random values](#sequence-and-options-of-random-values)
+ - [parameter builder](#parameter-builder)
 
 ### Test Configuration
 The test configuration is done in-code by using the `TestConfig` class.
