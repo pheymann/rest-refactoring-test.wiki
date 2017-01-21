@@ -48,3 +48,15 @@ Here we executed the test, logged possible errors and checked the result.
 
 You can use **rrt** as stand-alone library in a script or wrap it into some automated test framework like
 *scalatest* or *specs*.
+
+## Library API
+### Random Value Generators
+You can generate random values by using the following generators:
+ 
+ - `genStaticData[A](values: A*)`: You provide a list of static values and the generator is selecting elements randomly
+   from it.
+ - `genInts(max: Option[Int])`: A generator for `Int` values with an optional maximum bound.
+ - `genPositiveInts(max: Option[Int])`: A generator for positive `Int` values (0 <) with an optional 
+   maximum bound.
+ - `genLongs(max: Option[Int])`: A generator for `Long` values with an optional maximum bound.
+ - `genDoubles(max: Option[Int])`: A generator for `Double` values with an optional maximum bound.
