@@ -51,7 +51,15 @@ You can use **rrt** as stand-alone library in a script or wrap it into some auto
 
 ## Library API
 ### Random Value Generators
-You can generate random values by using the following generators:
+You can generate random values by using the following generators.
+
+Usage:
+
+```Scala
+for {
+  userAges <- genPositiveInts(100)
+}
+```
  
  - `genStaticData[A](values: A*)`: You provide a list of static values and the generator is selecting elements randomly
    from it.
@@ -60,3 +68,20 @@ You can generate random values by using the following generators:
    maximum bound.
  - `genLongs(max: Option[Int])`: A generator for `Long` values with an optional maximum bound.
  - `genDoubles(max: Option[Int])`: A generator for `Double` values with an optional maximum bound.
+
+### Random Database Selectors
+You can also provide data from some database if randomly generated values aren't sufficient, e.g.
+ids.
+
+Usage:
+
+```Scala
+for {
+  userNames <- retrieveStrings(100).from("user_table", "id", "name")
+}
+```
+
+ - `retrieveInts(maxSize: Int)`: Randomly selects at most `maxSize` `Int` elements.
+ - `retrieveLongs(maxSize: Int)`: Randomly selects at most `maxSize` `Long` elements.
+ - `retrieveDouble(maxSize: Int)`: Randomly selects at most `maxSize` `Double` elements.
+ - `retrieveStrings(maxSize: Int)`: Randomly selects at most `maxSize` `String` elements.
