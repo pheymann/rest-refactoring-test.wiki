@@ -59,6 +59,7 @@ You can use **rrt** as stand-alone library in a script or wrap it into some auto
  - [random database selectors](#random-database-selectors)
  - [sequence and options of random values](#sequence-and-options-of-random-values)
  - [parameter builder](#parameter-builder)
+ - request builder: [uri only](#uri-only-requests), [with parameters](#with-parameters), [with body](#add-request-bodies)
 
 ### Test Configuration
 The test configuration is done in-code by using the `TestConfig` class.
