@@ -129,3 +129,34 @@ val config = TestConfig(...).withDatabase(MySQL, "my-database")
  - `retrieveLongs(maxSize: Int)`: Randomly selects at most `maxSize` `Long` elements.
  - `retrieveDouble(maxSize: Int)`: Randomly selects at most `maxSize` `Double` elements.
  - `retrieveStrings(maxSize: Int)`: Randomly selects at most `maxSize` `String` elements.
+
+
+### Sequence and Options of Random Values
+You can also generate a sequence or `Option` of random values:
+
+Usage:
+
+```Scala
+for {
+  userNames <- ...
+  results   <- testGet { implicit rand =>
+    val names = userNames.toSeq(10)
+    val nameOpt = userNames.toOpt
+    ...
+  }
+} yield result
+```
+
+You have to provide the `RandomUtil` instance as implicit function parameter.
+
+### Parameter Builder
+There is some syntactic sugar for building the parameters `Map[String, String]` called `Params`.
+
+Usage:
+
+```Scala
+val params = Params().add("age", ageGenerator).add("name", nameGenerator)
+```
+
+You can also provide a `Map` and add it to the constructor of the class. Thus, you are able the
+reuse common parameters.
