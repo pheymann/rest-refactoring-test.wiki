@@ -45,3 +45,6 @@ assert(checkAndLog(myTest.runSeq(config)))
 ```
 
 Here we executed the test, logged possible errors and checked the result.
+
+You can use **rrt** as stand-alone library in a script or wrap it into some automated test framework like
+*scalatest* or *specs*.
