@@ -201,3 +201,27 @@ Or without parameters:
     uri |+| jsonString
   }
 ```
+
+### Provide your own Body Comparison Function
+The `String` comparison function can be replaced by providing an own implementation.
+
+Usage:
+
+```Scala
+com.github.pheymann.rrt.util._
+
+val myComparison: BodyComparison = (actual, expected, config) => {
+  //do my comparison here
+  ...
+
+  // you can also use `FailedWithDiff(element, diff)`
+  if (failed)
+    Some(FailedWithValues("body", actual, expected))
+  else
+    None
+}
+
+val myTest = for {...}
+
+assert(checkAndLog(myTest.runSeq(config, comparison = myComparison)))
+```
