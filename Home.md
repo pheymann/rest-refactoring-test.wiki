@@ -82,7 +82,7 @@ The basic configuration can be extended with:
  - `withThrottling`: Defines a maximum request rate.
  - `withTimeout`: Sets a timeout value for the requests.
  - `withDatabase`: Configures a single database connection.
-
+ - `showJsonDiff`: Generates and shows the JSON differences of the response bodies when set to true.
 ### Random Value Generators
 You can generate random values by using the following generators.
 
