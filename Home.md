@@ -193,7 +193,7 @@ Usage:
 ```Scala
   result <- testPost { _ =>
     ...
-    uri |+| params |+| jsonString
+    uri |+| params |+| jsonString |=| ContentTypes.`application/json`
   }
 ```
 
@@ -202,7 +202,7 @@ Or without parameters:
 ```Scala
   result <- testPost { _ =>
     ...
-    uri |+| jsonString
+    uri |+| jsonString |=| ContentTypes.`application/json`
   }
 ```
 
